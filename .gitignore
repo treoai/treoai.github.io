@@ -1,0 +1,4 @@
+# Keep Blender / unbundled source files out of the public static Pages deploy
+src/
+.DS_Store
+Thumbs.db
