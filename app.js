@@ -448,25 +448,40 @@
   // 4. PURE OBSERVER-DRIVEN MUTED AUTOPLAY FOR ALL VIDEOS
   // =========================================================
   function initVideos() {
-    const players = all('[data-video-frame] video').map((video) => {
+    const players = all('[data-video-frame]').map((frame) => {
+      const video = select('video', frame);
+      const soundBtn = select('[data-sound-toggle]', frame);
       video.muted = true;
       video.defaultMuted = true;
       video.loop = true;
       video.playsInline = true;
       video.removeAttribute('controls');
-      return { video, visible: false, pending: false };
+      return { video, soundBtn, visible: false, pending: false, userUnmuted: false };
     });
+
+    function syncSoundBtn(p) {
+      if (!p.soundBtn) return;
+      const unmuted = !p.video.muted;
+      p.soundBtn.setAttribute('aria-pressed', String(unmuted));
+      p.soundBtn.setAttribute('aria-label', unmuted ? 'Mute showreel' : 'Unmute showreel');
+    }
 
     async function tryPlay(p) {
       if (p.pending || !p.video.paused) return;
-      p.video.muted = true;
-      p.video.defaultMuted = true;
+      if (!p.userUnmuted) {
+        p.video.muted = true;
+        p.video.defaultMuted = true;
+      }
       p.video.loop = true;
       p.pending = true;
       try {
         await p.video.play();
       } catch {
-        // Ignore browser autoplay interruption
+        // Fallback to muted playback if browser blocks unmuted resume
+        p.video.muted = true;
+        p.userUnmuted = false;
+        syncSoundBtn(p);
+        try { await p.video.play(); } catch { /* noop */ }
       } finally {
         p.pending = false;
       }
@@ -497,6 +512,15 @@
       if (reduced.matches) {
         p.video.removeAttribute('autoplay');
         p.video.pause();
+      }
+      if (p.soundBtn) {
+        p.soundBtn.addEventListener('click', () => {
+          p.video.muted = !p.video.muted;
+          p.userUnmuted = !p.video.muted;
+          syncSoundBtn(p);
+          if (p.video.paused) tryPlay(p);
+        });
+        syncSoundBtn(p);
       }
       ['loadeddata', 'canplay'].forEach((ev) => {
         p.video.addEventListener(ev, () => syncPlayback(p));

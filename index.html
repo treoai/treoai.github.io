@@ -25,6 +25,7 @@
         <span class="sr-only">Open menu</span>
       </button>
       <nav id="navigation" aria-label="Main navigation">
+        <a href="#reel">Showreel</a>
         <a href="#work">In action</a>
         <a href="#clients">Clients</a>
         <a href="#approach">How we build</a>
@@ -106,6 +107,28 @@
       </div>
     </div>
 
+    <!-- 43-SECOND SHOWREEL (RIGHT AFTER 3D STAGE) -->
+    <section class="section reel-section" id="reel" aria-label="Treo AI showreel">
+      <div class="shell">
+        <div class="reel-frame video-image" data-video-frame>
+          <video id="reel-clip" autoplay muted loop playsinline preload="metadata" poster="assets/media/treo-reel.jpg" aria-label="Treo AI 43-second showreel highlighting object tracking, event detection, and custom computer vision systems.">
+            <source src="assets/media/treo-reel.webm" type="video/webm">
+            <source src="assets/media/treo-reel.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="reel-sound" data-sound-toggle aria-controls="reel-clip" aria-pressed="false" aria-label="Unmute showreel">
+            <svg class="icon-muted" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M11 5 6 9H3v6h3l5 4V5z"/>
+              <path d="m22 9-6 6m0-6 6 6"/>
+            </svg>
+            <svg class="icon-unmuted" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M11 5 6 9H3v6h3l5 4V5z"/>
+              <path d="M15.5 8.5a5 5 0 0 1 0 7m3-10a9 9 0 0 1 0 13"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
     <!-- REAL FOOTAGE SHOWCASE (PURE AUTOPLAY, SPACIOUS EDITORIAL ROWS) -->
     <section class="section footage-section" id="work" aria-labelledby="work-title">
       <div class="shell">
@@ -173,6 +196,12 @@
             <li><img class="logo-coursecast" src="assets/media/customer-coursecast.png" width="260" height="54" alt="CourseCast"></li>
             <li><img class="logo-mustard" src="assets/media/customer-mustard.png" width="482" height="215" alt="Mustard Systems"></li>
             <li><img class="logo-move" src="assets/media/customer-move.png" width="447" height="447" alt="MOVE"></li>
+            <li>
+              <a class="client-lockup client-provolley" href="https://www.provolleysports.com/" target="_blank" rel="noopener noreferrer" aria-label="Pro Volley Sports">
+                <img class="logo-provolley" src="assets/media/customer-provolleysports.png" width="156" height="220" alt="">
+                <span>PRO VOLLEY<br>SPORTS</span>
+              </a>
+            </li>
           </ul>
         </div>
       </section>
@@ -345,6 +374,7 @@
         <p>Custom computer vision, specializing in sports and live video.</p>
       </div>
       <nav aria-label="Footer navigation">
+        <a href="#reel">Showreel</a>
         <a href="#work">In action</a>
         <a href="#clients">Clients</a>
         <a href="#approach">How we build</a>
